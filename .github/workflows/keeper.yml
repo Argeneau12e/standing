@@ -25,8 +25,8 @@ jobs:
       - name: save state
         run: |
           if [ -n "$(git status --porcelain keeper-state.json)" ]; then
-            git config user.name "standing-keeper"
-            git config user.email "keeper@users.noreply.github.com"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add keeper-state.json
             git commit -m "keeper state"
             git push
