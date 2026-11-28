@@ -1,0 +1,33 @@
+name: keeper
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node keeper.mjs --once
+        env:
+          PRIVATE_KEY: ${{ secrets.KEEPER_PRIVATE_KEY }}
+          KEEPER_SCORE: '1'
+      - name: save state
+        run: |
+          if [ -n "$(git status --porcelain keeper-state.json)" ]; then
+            git config user.name "standing-keeper"
+            git config user.email "keeper@users.noreply.github.com"
+            git add keeper-state.json
+            git commit -m "keeper state"
+            git push
+          fi

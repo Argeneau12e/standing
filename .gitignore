@@ -1,0 +1,12 @@
+# Foundry
+cache/
+out/
+broadcast/
+lib/
+docs/
+
+# Secrets and local files
+.env
+node_modules/
+keeper.log
+nohup.out
