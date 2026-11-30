@@ -3,7 +3,7 @@
   "name": "standing.ai",
   "description": "The Agent ID standing.ai, which operates the Standing track-record contract on BNB Chain. A demonstration agent for Agent ID-backed, outcome-checked reputation.",
   "services": [
-    { "name": "web", "endpoint": "https://argeneau12e.github.io/standing/" }
+    { "name": "web", "endpoint": "https://standing-five.vercel.app/" }
   ],
   "x402Support": false,
   "active": true,
