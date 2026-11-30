@@ -63,6 +63,8 @@ async function send(functionName, args = [], gas) {
 async function scanLogs() {
   const head = await logsPub.getBlockNumber();
   let from = BigInt(state.cursor);
+  const startCursor = from;
+  let newKey = false;
   let step = 2000n;
   while (from <= head) {
     const to = from + step - 1n > head ? head : from + step - 1n;
@@ -72,7 +74,7 @@ async function scanLogs() {
         const r = l.args.roundId.toString();
         const k = l.args.key.toString();
         state.keys[r] ??= [];
-        if (!state.keys[r].includes(k)) state.keys[r].push(k);
+        if (!state.keys[r].includes(k)) { state.keys[r].push(k); newKey = true; }
       }
       from = to + 1n;
       state.cursor = from.toString();
@@ -81,7 +83,7 @@ async function scanLogs() {
       else throw e;
     }
   }
-  save();
+  if (newKey || BigInt(state.cursor) - startCursor > 40000n) save();
 }
 
 async function tick() {
