@@ -1,0 +1,11 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "standing.ai",
+  "description": "The Agent ID standing.ai, which operates the Standing track-record contract on BNB Chain. A demonstration agent for Agent ID-backed, outcome-checked reputation.",
+  "services": [
+    { "name": "web", "endpoint": "https://argeneau12e.github.io/standing/" }
+  ],
+  "x402Support": false,
+  "active": true,
+  "supportedTrust": ["reputation"]
+}
